@@ -1,6 +1,6 @@
 # Software Design Description (EDU-DES-004)
 
-- **Stack:** Node.js 20, Express, better-sqlite3, bcryptjs, express-session; vanilla JS frontend.
+- **Stack:** Node.js 22, Express, better-sqlite3, bcryptjs, express-session; vanilla JS frontend.
 - **Structure:** `createApp(db)` in `src/server.js` wires three route modules; each takes a db handle (tests use an in-memory db).
 - **Auth:** session cookie holds `{id, name, role}`. `requireLogin` gives 401, `requireRole` gives 403.
 - **API:**
