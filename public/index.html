@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>EduTrack</strong>
+    <span><span id="who"></span> <button id="logout">Logout</button></span>
+  </header>
+  <main>
+    <form id="item-form" hidden>
+      <h2 id="form-title">New portfolio item</h2>
+      <label>Title <input id="title" required maxlength="200"></label>
+      <label>Description <textarea id="description"></textarea></label>
+      <label>Category <input id="category"></label>
+      <label>Date <input type="date" id="date"></label>
+      <p id="msg" class="error"></p>
+      <button type="submit">Save</button>
+      <button type="button" id="cancel" hidden>Cancel</button>
+    </form>
+    <h2>Portfolio items</h2>
+    <div id="items"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
