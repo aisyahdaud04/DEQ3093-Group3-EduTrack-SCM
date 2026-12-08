@@ -1,5 +1,4 @@
 
-
 name: EduTrack CI
 
 on:
@@ -8,6 +7,8 @@ on:
       - develop
   push:
     branches:
+      - develop
+      - main
       - qa
 
 jobs:
@@ -15,10 +16,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout develop branch
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: develop
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -40,3 +39,4 @@ jobs:
 
       - name: Run Jest tests
         run: npm test
+
