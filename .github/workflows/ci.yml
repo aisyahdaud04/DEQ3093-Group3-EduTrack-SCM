@@ -4,19 +4,17 @@ name: EduTrack CI
 on:
   pull_request:
     branches:
-      - main
-      - qa
-  push:
-    branches:
-      - qa
+      - develop
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout develop branch
         uses: actions/checkout@v4
+        with:
+          ref: develop
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -25,6 +23,13 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Jest tests
+        run: npm test
+
 
       - name: Run ESLint
         run: npm run lint
