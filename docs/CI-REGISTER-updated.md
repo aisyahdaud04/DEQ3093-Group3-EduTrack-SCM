@@ -21,19 +21,18 @@ The following table lists the identified Configuration Items for the EduTrack pr
 | CI ID | Configuration Item | Category | File Location | Version | Status |
 |---|---|---|---|---|---|
 | EDU-SRS-001 | Software Requirements Specification (SRS) | Requirement | `docs/EduTrack_SRS.pdf` | 1.0 | Available |
-| EDU-SRS-002 | SRS Reference Document | Requirement | `docs/SRS.md` | 1.0 | Available |
 | EDU-DES-001 | Design Documentation Package | Design | `docs/design/` | 1.0 | Available |
 | EDU-DES-002 | System Design Document (SDD) | Design | `docs/EduTrack_SDD_v1.0.docx` | 1.0 | Available |
 | EDU-SRC-001 | EduTrack Application Source Code | Source Code | `src/` | 1.0 | To Verify |
-| EDU-CFG-001 | Application JSON Configuration | Configuration | `config/app.json` | 1.0 | To Verify |
-| EDU-CFG-002 | Application YAML Configuration | Configuration | `config/app.yaml` | 1.0 | To Verify |
-| EDU-CFG-003 | GitHub Actions CI Workflow | CI Pipeline | `.github/workflows/ci.yml` | 1.0 | To Verify |
+| EDU-CFG-001 | Application JSON Configuration | Configuration | `config/app.json` | 1.0 | Available |
+| EDU-CFG-002 | Application YAML Configuration | Configuration | `config/app.yaml` | 1.0 | available |
+| EDU-CFG-003 | GitHub Actions CI Workflow | CI Pipeline | `.github/workflows/ci.yml` | 1.0 | Available |
 | EDU-TST-001 | Software Test Cases | Testing | `docs/test-cases.md` | 1.0 | Available |
 | EDU-DOC-001 | Release Notes | Documentation | `docs/RELEASE-NOTES.md` | 1.0 | Available |
 | EDU-DOC-002 | Change Log | Documentation | `docs/CHANGELOG.md` | 1.0 | Available |
 | EDU-DOC-003 | Known Issues Document | Documentation | `docs/known-issues.md` | 1.0 | Available |
 | EDU-DB-001 | Database Scripts | Database | `db/` | 1.0 | To Verify |
-| EDU-CM-001 | Configuration Item Register | Configuration Management | `docs/CI-REGISTER-UPDATED.md` | 1.0 | Draft |
+| EDU-CM-001 | Configuration Item Register | Configuration Management | `docs/CI-REGISTER-updated.md` | 1.0 | Available |
 
 ---
 
