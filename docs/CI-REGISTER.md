@@ -34,7 +34,7 @@ The register is maintained by the Configuration Manager to ensure that all confi
 | EDU-DOC-001 | Release Notes | Documentation | `docs/RELEASE-NOTES.md` | 1.1.0 | Baselined | v1.1.0 |
 | EDU-DOC-002 | Change Log | Documentation | `docs/CHANGELOG.md` | 1.1.0 | Baselined | v1.1.0 |
 | EDU-DOC-003 | Known Issues Document | Documentation | `docs/known-issues.md` | 1.1.0 | Baselined | v1.1.0 |
-| EDU-CM-001 | Configuration Item Register | Configuration Management | `docs/CI-REGISTER-updated.md` | 1.1.0 | Baselined | v1.1.0 |
+| EDU-CM-001 | Configuration Item Register | Configuration Management | `docs/CI-REGISTER.md` | 1.1.0 | Baselined | v1.1.0 |
 
 ## 3. Baseline Identification
 
