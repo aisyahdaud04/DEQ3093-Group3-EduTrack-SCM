@@ -1,0 +1,7 @@
+name: EduTrack
+version: 1.0.0
+roles:
+  - student
+  - lecturer
+pagination:
+  pageSize: 20
