@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] - unreleased
+### Changed
+- CR-003: portfolio list uses one JOIN query instead of one query per item, and an index was added on portfolio_items(user_id) (KI-002).
+
 ## [1.0.1] - unreleased
 ### Fixed
 - CR-001: login no longer strips ! @ # $ % from the password, so valid passwords with these characters are accepted (KI-001). Added regression test.

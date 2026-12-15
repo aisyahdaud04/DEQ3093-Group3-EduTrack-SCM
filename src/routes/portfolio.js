@@ -26,15 +26,14 @@ module.exports = function portfolioRoutes(db) {
   // FR-04 List items, newest first. Students see own; lecturers see all with student name.
   router.get('/', (req, res) => {
     const { id, role } = req.session.user;
+    // CR-003: one JOIN query instead of one name lookup per item (removes N+1)
+    const base =
+      'SELECT p.*, u.name AS student_name FROM portfolio_items p JOIN users u ON u.id = p.user_id';
+    const order = ' ORDER BY p.created_at DESC, p.id DESC';
     const items =
       role === 'lecturer'
-        ? db.prepare('SELECT * FROM portfolio_items ORDER BY created_at DESC, id DESC').all()
-        : db
-            .prepare('SELECT * FROM portfolio_items WHERE user_id = ? ORDER BY created_at DESC, id DESC')
-            .all(id);
-    for (const item of items) {
-      item.student_name = db.prepare('SELECT name FROM users WHERE id = ?').get(item.user_id).name;
-    }
+        ? db.prepare(base + order).all()
+        : db.prepare(base + ' WHERE p.user_id = ?' + order).all(id);
     res.json(items);
   });
 
