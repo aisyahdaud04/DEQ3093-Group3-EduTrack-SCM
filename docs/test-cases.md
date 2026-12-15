@@ -54,3 +54,13 @@
 **Overall Result: PASS**
 
 All 18 test cases passed successfully. The overall statement coverage was 87.95%, exceeding the minimum coverage requirement of 60%.
+
+## 5. Change Request Test Cases (CR-002 PDF Export)
+
+| Test Case ID | Requirement | Test Scenario | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|
+| TC-CR002-01 | FR-09 | Student exports own portfolio as PDF | HTTP 200, content type application/pdf, file starts with %PDF-. | HTTP 200, PDF returned. | Pass |
+| TC-CR002-02 | FR-09 | Lecturer exports all portfolio records as PDF | HTTP 200, content type application/pdf. | HTTP 200, PDF returned. | Pass |
+| TC-CR002-03 | FR-09, FR-08 | Anonymous user requests the export | System denies access (HTTP 401). | HTTP 401 returned. | Pass |
+
+Test file: `tests/export.test.js`. With CR-002 the full suite has 23 tests, all passing.

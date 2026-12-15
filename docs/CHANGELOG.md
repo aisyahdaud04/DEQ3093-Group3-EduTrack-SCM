@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] - unreleased
+### Added
+- CR-002: PDF export of portfolio records and assessment results (GET /api/portfolio/export) with access control. Added FR-09 and 3 tests.
+
 ## [1.0.1] - unreleased
 ### Fixed
 - CR-001: login no longer strips ! @ # $ % from the password, so valid passwords with these characters are accepted (KI-001). Added regression test.
