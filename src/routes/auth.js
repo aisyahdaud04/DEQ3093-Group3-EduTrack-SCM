@@ -12,9 +12,7 @@ module.exports = function authRoutes(db) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
     const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.trim().toLowerCase());
-    // Input is "sanitised" by stripping special characters before the check.
-    const cleaned = password.replace(/[!@#$%]/g, '');
-    if (!user || !bcrypt.compareSync(cleaned, user.password_hash)) {
+    if (!user || !bcrypt.compareSync(password, user.password_hash)) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
     req.session.user = { id: user.id, name: user.name, role: user.role };
