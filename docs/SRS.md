@@ -15,6 +15,7 @@
 | FR-06 | Add assessment (lecturer) | Mark (0-100) and comment saved against a portfolio item. |
 | FR-07 | View assessment | Student sees marks and comments for own items. |
 | FR-08 | Role-based access | Students cannot see other students' items or add marks (HTTP 403). |
+| FR-09 | Export portfolio report as PDF (CR-002) | Logged-in users can download a PDF of portfolio items and assessment results. Students get only their own records; lecturers get all records; anonymous users are refused (HTTP 401). |
 
 ## Non-functional requirements
 | ID | Requirement |
@@ -25,4 +26,4 @@
 | NFR-04 | ESLint with no errors; test coverage of at least 60 percent. |
 | NFR-05 | Settings come from config files. |
 
-**Non-goals:** PDF export, QR codes, email, file uploads, admin dashboards, cloud deployment.
+**Non-goals:** QR codes, email, file uploads, admin dashboards, cloud deployment. (PDF export was a non-goal in v1.0.0 and was added by CR-002.)

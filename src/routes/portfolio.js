@@ -1,4 +1,5 @@
 const express = require('express');
+const PDFDocument = require('pdfkit');
 const { requireLogin, requireRole } = require('../middleware/auth');
 
 function validate(body) {
@@ -64,5 +65,39 @@ module.exports = function portfolioRoutes(db) {
     res.json({ id: item.id });
   });
 
+  // CR-002 Export portfolio records and assessment results as a PDF.
+  // Students export their own records; lecturers export all records.
+  router.get('/export', (req, res) => {
+    const { id, role } = req.session.user;
+    const sql = `SELECT p.id, p.title, p.category, p.description, p.created_at,
+                        u.name AS student_name, a.mark, a.comment AS assessment_comment
+                 FROM portfolio_items p
+                 JOIN users u ON u.id = p.user_id
+                 LEFT JOIN assessments a ON a.item_id = p.id`;
+    const order = ' ORDER BY u.name, p.created_at DESC, p.id DESC';
+    const rows =
+      role === 'lecturer'
+        ? db.prepare(sql + order).all()
+        : db.prepare(sql + ' WHERE p.user_id = ?' + order).all(id);
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="portfolio-report.pdf"');
+    const doc = new PDFDocument({ margin: 50 });
+    doc.pipe(res);
+    doc.fontSize(18).text('EduTrack Portfolio Report');
+    doc.fontSize(10).text(`Generated: ${new Date().toISOString().slice(0, 10)}`);
+    doc.moveDown();
+    if (rows.length === 0) doc.text('No portfolio records found.');
+    for (const r of rows) {
+      doc.fontSize(12).text(`${r.title} (${r.category || 'Uncategorised'})`);
+      doc.fontSize(10).text(`Student: ${r.student_name}   Date: ${r.created_at}`);
+      if (r.description) doc.text(r.description);
+      const result =
+        r.mark === null ? 'not yet assessed' : `${r.mark}/100${r.assessment_comment ? ' - ' + r.assessment_comment : ''}`;
+      doc.text(`Assessment: ${result}`);
+      doc.moveDown();
+    }
+    doc.end();
+  });
   return router;
 };
