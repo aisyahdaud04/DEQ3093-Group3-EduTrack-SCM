@@ -23,3 +23,5 @@ CREATE TABLE IF NOT EXISTS assessments (
   comment TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE INDEX IF NOT EXISTS idx_portfolio_items_user_id ON portfolio_items(user_id);
