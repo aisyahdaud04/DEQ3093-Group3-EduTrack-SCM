@@ -22,7 +22,7 @@ The following table lists the identified Configuration Items for the EduTrack pr
 |---|---|---|---|---|---|
 | EDU-SRS-001 | Software Requirements Specification (SRS) | Requirement | `docs/EduTrack_SRS.pdf` | 1.0 | Available |
 | EDU-DES-001 | Design Documentation Package | Design | `docs/design/` | 1.0 | Available |
-| EDU-DES-002 | System Design Document (SDD) | Design | `docs/EduTrack_SDD_v1.0.docx` | 1.0 | Available |
+| EDU-DES-002 | System Design Document (SDD) | Design | `docs/EduTrack_SDD.pdf` | 1.0 | Available |
 | EDU-SRC-001 | EduTrack Application Source Code | Source Code | `src/` | 1.0 | To Verify |
 | EDU-CFG-001 | Application JSON Configuration | Configuration | `config/app.json` | 1.0 | Available |
 | EDU-CFG-002 | Application YAML Configuration | Configuration | `config/app.yaml` | 1.0 | available |
